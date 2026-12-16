@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_order_form_inherit_service_charge" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.service.charge</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="service_charge_amount"/>
+                <field name="service_charge_account_id" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='lines']/list//field[@name='price_subtotal_incl']" position="after">
+                <field name="is_service_charge_line" optional="hide"/>
+                <field name="service_employee_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
