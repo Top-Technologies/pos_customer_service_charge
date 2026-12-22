@@ -12,11 +12,18 @@ class PosConfig(models.Model):
     )
     service_charge_percent = fields.Float(
         string='Service Charge (%)',
-        default=10.0,
+        default=5.0,
     )
+    def _default_service_charge_product_id(self):
+        return self.env.ref(
+            'pos_customer_service_charge.product_service_charge',
+            raise_if_not_found=False,
+        )
+
     service_charge_product_id = fields.Many2one(
         'product.product',
         string='Service Charge Product',
+        default=_default_service_charge_product_id,
         domain="[('available_in_pos', '=', True), ('type', '=', 'service')]",
         help='Service product used on POS orders for the service charge.',
     )

@@ -6,12 +6,14 @@
     'summary': 'Configure service charge % per POS, post to a configured account, and track employee',
     'depends': ['point_of_sale', 'pos_hr', 'account'],
     'data': [
+        'data/service_charge_data.xml',
         'views/pos_config_views.xml',
         'views/pos_order_views.xml',
     ],
     'assets': {
         'point_of_sale._assets_pos': [
             'pos_customer_service_charge/static/src/js/pos_service_charge.js',
+            'pos_customer_service_charge/static/src/xml/order_receipt.xml',
         ],
     },
     'installable': True,
